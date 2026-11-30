@@ -7,7 +7,7 @@
     "version": "v1.2.0",
     "id": "nyakofox.channelviewer",
     "name": "ChannelViewer",
-    "developers": ["NyakoFox", "Mr Argentina"]
+    "developers": ["NyakoFox", "Mr Argentina"],
     "description": "View channels during gameplay.",
     "repository": "https://github.com/NyakoFox/ChannelViewer",
     "issues": {
