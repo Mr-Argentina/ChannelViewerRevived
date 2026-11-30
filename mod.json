@@ -2,18 +2,16 @@
     "geode": "6.1.0",
     "gd": {
         "win": "2.2091",
-        "android": "2.2091"
+        "android": "2.2091",
+        "mac": "2.2091",
+        "ios": "2.2091"
     },
     "version": "v1.2.0",
     "id": "nyakofox.channelviewer",
     "name": "ChannelViewer",
     "developers": ["NyakoFox", "Mr Argentina"],
     "description": "View channels during gameplay.",
-    "repository": "https://github.com/NyakoFox/ChannelViewer",
-    "issues": {
-        "info": "It's best to report issues on the GitHub issue tracker.",
-        "url": "https://github.com/NyakoFox/ChannelViewer/issues"
-    },
+    "repository": "https://github.com/Mr-Argentina/ChannelViewerRevived",
     "tags": [ "editor" ],
     "settings": {
         "channelviewer-enabled": {
