@@ -1,26 +1,11 @@
-/**
- * Include the Geode headers.
- */
 #include <Geode/Geode.hpp>
-/**
- * Required to modify the MenuLayer class
- */
 #include <Geode/modify/GJBaseGameLayer.hpp>
 #include <Geode/modify/UILayer.hpp>
+#include <Geode/modify/MenuLayer.hpp>
+#include <Geode/utils/web.hpp>
 
-/**
- * Brings cocos2d and all Geode namespaces 
- * to the current scope.
- */
 using namespace geode::prelude;
 
-/**
- * `$modify` lets you extend and modify GD's 
- * classes; to hook a function in Geode, 
- * simply $modify the class and write a new 
- * function definition with the signature of 
- * the one you want to hook.
- */
 class $modify(GJBaseGameLayer) {
     void update(float dt) {
         GJBaseGameLayer::update(dt);
@@ -30,10 +15,8 @@ class $modify(GJBaseGameLayer) {
             return;
         }
 
-        // Grab the text label
         CCLabelBMFont* text = (CCLabelBMFont*) this->m_uiLayer->getChildByID("channelid");
         if (text) {
-            // Set the text to the channel ID
             text->setString(("Channel: " + std::to_string(this->m_gameState.m_currentChannel)).c_str());
         }
     }
@@ -64,6 +47,54 @@ class $modify(UILayer) {
         this->updateLayout();
 
         this->scheduleUpdate();
+
+        return true;
+    }
+};
+
+class $modify(UpdateCheckerMenuLayer, MenuLayer) {
+    struct Fields {
+        async::TaskHolder<web::WebResponse> m_listener;
+    };
+
+    bool init() {
+        if (!MenuLayer::init()) return false;
+
+        static bool checked = false;
+        if (checked) return true;
+        checked = true;
+
+        auto req = web::WebRequest();
+        req.userAgent("ChannelViewerRevived");
+
+        m_fields->m_listener.spawn(
+            req.get("https://api.github.com/repos/Mr-Argentina/ChannelViewerRevived/releases/latest"),
+            [](web::WebResponse res) {
+                if (!res.ok()) return;
+
+                auto jsonRes = res.json();
+                if (!jsonRes) return;
+                auto json = jsonRes.unwrap();
+
+                auto tagStr = json["tag_name"].asString().unwrapOr("");
+                auto htmlUrl = json["html_url"].asString().unwrapOr("https://github.com/Mr-Argentina/ChannelViewerRevived/releases");
+
+                if (auto latestVer = VersionInfo::parse(tagStr)) {
+                    if (latestVer.unwrap() > Mod::get()->getVersion()) {
+                        geode::createQuickPopup(
+                            "ChannelViewer",
+                            fmt::format("A new update (<cg>{}</c>) is available on GitHub!", tagStr),
+                            "Later", "Update",
+                            [htmlUrl](auto, bool btn2) {
+                                if (btn2) {
+                                    web::openLinkInBrowser(htmlUrl);
+                                }
+                            }
+                        );
+                    }
+                }
+            }
+        );
 
         return true;
     }
