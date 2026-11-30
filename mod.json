@@ -1,13 +1,13 @@
 {
-    "geode": "4.0.0-beta.1",
+    "geode": "6.1.0",
     "gd": {
-        "win": "2.2074",
-        "android": "2.2074"
+        "win": "2.2091",
+        "android": "2.2091"
     },
-    "version": "v1.1.2",
+    "version": "v1.2.0",
     "id": "nyakofox.channelviewer",
     "name": "ChannelViewer",
-    "developer": "NyakoFox",
+    "developers": ["NyakoFox", "Mr Argentina"]
     "description": "View channels during gameplay.",
     "repository": "https://github.com/NyakoFox/ChannelViewer",
     "issues": {
